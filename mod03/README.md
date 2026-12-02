@@ -261,6 +261,9 @@ hello.js をさらに修正して、現在の日時も一緒に表示するよ�
 
 1. Kiro のチャットパネルで、過去のやり取り（ターン）を確認します
 2. 最初に hello.js の修正を行ったプロンプト（hello.js を修正して...」）の右上にある **Restore** をクリックします
+
+<img width="390" height="137" alt="image" src="https://github.com/user-attachments/assets/c2f00e21-b392-47cb-902f-abdd9bdae0b5" />
+
 3. 確認が求められたら 「**Confirm**」をクリックして承認します
 4. ファイルがそのチェックポイント時点の状態に戻ることを確認します
 
