@@ -236,6 +236,9 @@ hello.js をさらに修正して、現在の日時も一緒に表示するよ�
 #### 2-6. diff の確認
 
 1. Kiro のチャットの応答に表示されている、 「**View changes**」 をクリックします
+
+<img width="400" height="87" alt="image" src="https://github.com/user-attachments/assets/13430038-4098-4510-b390-b973cddf7bb1" />
+
 2. 変更前と変更後のコードが並べて表示されることを確認します
 3. 何が追加・変更されたかを確認します
 4. diff の表示を閉じます
