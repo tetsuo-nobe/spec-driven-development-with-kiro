@@ -176,7 +176,10 @@
 
 ### タスク 2.0: 開始前の確認
 
-* **Kiro IDE ですでに他のワークスペースフォルダを開いている場合は、[File] メニューから [Close Folder] で閉じ、その後 Kiro を再起動してください。**
+* **Kiro IDE ですでに他のワークスペースフォルダを開いている場合は、[File] メニューから [Close Folder] で閉じ、その後 表示される Get started のタブで environment をクリックします。**
+
+<img width="548" height="376" alt="image" src="https://github.com/user-attachments/assets/61d06198-6d9b-47ca-b60f-ff4eff521261" />
+
 
 ### タスク 2.1: 環境を設定する
 
