@@ -107,7 +107,7 @@ description: 日本語での応答・ドキュメント作成・コードコメ�
 
 ```
 
-Kiro の左側で Kiro のアイコンをクリックして、「**AGENT STEERING & SKILLS**」の「**Global**」の下に `messages-in-japanese.md` が存在することを確認します。
+Kiro の左側で Kiro Settings のアイコンをクリックして、「**AGENT STEERING & SKILLS**」の「**Global**」の下に `messages-in-japanese.md` が存在することを確認します。
 
 > 💡 **ポイント**: これ以降、Kiro は日本語でコメントを書き、日本語で応答してくれるようになります。ステアリングはプロジェクト単位で設定でき、チーム全員で共有できます。
 
@@ -119,16 +119,59 @@ Kiro のチャット機能の基本的な使い方を体験します。
 
 ---
 
-#### 2-1. Autopilot モードの確認
+#### 2-1. 権限モード（Permission modes）の確認と切り替え
+
+Kiro が操作を実行するときに、ユーザーの承認を求めるかどうかを「権限モード」で切り替えます。以前は「Autopilot」と呼ばれていた機能です。
+
+##### 2-1-1. 権限モードの確認
 
 1. Kiro のチャットパネルを確認します
-2. チャット入力欄の下部に実行モード表示があることを確認します
-3. 「**Autopilot**」モードのトグルが有効化されていることを確認します
-   - もしトグルが無効化（「Supervised」モード）の場合は、トグルを有効化して「**Autopilot**」に切り替えます
+2. チャット入力欄の右下に、現在の権限モード（例: 「**Accept file changes**」）が表示されていることを確認します
+3. 権限モードをクリックし、見出し「**WHEN KIRO WANTS TO ACT**」の下に次の 3 つが表示されることを確認します
+   - **Supervised**: ファイルを編集したターンごとに Kiro が一時停止し、変更を承認または拒否できます
+   - **Accept file changes**: ファイルの作成・編集・削除は確認なしで行います。コマンドの実行前には確認します
+   - **Approve for me**: 権限ルールで決まっていない操作について、モデルが安全と判断したものは承認、危険と判断したものはブロックし、判断できないときだけ確認します
+4. 「**Accept file changes**」を選択します（既に選択されている場合はそのままで OK）
 
-> 💡 **ポイント**: Autopilot モードでは、Kiro が自律的にタスクを完了まで進めます。Supervised モードでは、ファイル変更ごとにユーザーの承認が求められます。
+> 💡 **ポイント**: 旧バージョンの Autopilot は、現在の「Accept file changes」と同じ動作です。入力欄の「Auto」はモデルの選択で、権限モードとは別のものです。
 
----
+##### 2-1-2. Accept file changes と Supervised の違いを体験する
+
+同じ指示を 2 つのモードで実行して、承認が求められるかどうかの違いを確認します。
+
+**(1) Accept file changes で実行する**
+
+1. 権限モードが「**Accept file changes**」であることを確認します
+2. チャット欄に以下を入力して送信します:
+
+```
+practice-a フォルダに、index.html、style.css、script.js の 3 ファイルを作成してください。内容は「Hello」を表示する最小のページにしてください。
+```
+
+3. 承認を求められることなく、3 つのファイルが作成されることを確認します
+
+**(2) Supervised に切り替えて実行する**
+
+1. 権限モードをクリックし、「**Supervised**」を選択します
+2. チャット欄に以下を入力して送信します（結果が混ざらないよう、フォルダ名を変えています）:
+
+```
+practice-b フォルダに、index.html、style.css、script.js の 3 ファイルを作成してください。内容は「Hello」を表示する最小のページにしてください。
+```
+
+3. ファイルの編集後に Kiro が一時停止し、変更を承認するか拒否するかを求められることを確認します
+
+<img width="600" height="303" alt="image" src="https://github.com/user-attachments/assets/71182f70-13ef-41ae-a79d-3f275a1b5a97" />
+
+
+
+4. 変更内容を確認して、承認します
+5. （任意）もう一度同じ指示を `practice-c` フォルダで実行し、今度は変更を拒否します。拒否した変更が反映されないことを確認します
+
+**(3) 違いを整理する**
+
+| 観点 | Accept file changes | Supervised |
+|---
 
 #### 2-2. モデルの確認と選択
 
@@ -304,7 +347,7 @@ node hello.js
 
 | 質問 | 回答 |
 |------|------|
-| Autopilot と Supervised はどう使い分ける？ | 信頼できる定型作業は Autopilot、慎重に確認したい変更は Supervised が適しています |
+| Accept file changes と Supervised はどう使い分ける？ | 信頼できる定型作業は Accept file changes（旧 Autopilot）、変更内容を確認してから反映したいときは Supervised が適しています |
 
 
 ---
