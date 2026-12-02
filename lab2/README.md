@@ -434,7 +434,7 @@ Kiro IDE で新しいタブが開き、**Build AWS infrastructure with CDK and C
  1. 今回はフロントエンド部分の修正だけでしたが、バックエンドをデプロイする CDK コードについて下記のように Kiro にきいてみましょう。
 
     ```
-    C:\Users\student\environment\infrastructure\lib\app-stack.ts の CDK のコードがセキュリティのコンプライアンスの面で問題ないかを分析してください。
+    C:\Users\student\environment\infrastructure\lib\app-stack.ts の WebsiteBucket と CloudFront Distribution の定義だけを CloudFormation テンプレートに変換して、コンプライアンスチェックを通してください。
     ```
     - **Kiro Powers** が使用されることを確認します。
 
